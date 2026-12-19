@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Docente - Encuestas en Tiempo Real</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Librerías por CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <!-- PANTALLA DE LOGIN DOCENTE -->
+  <div id="vistaLogin" class="container-sm" style="padding-top: 80px;">
+    <div class="card text-center" style="max-width: 420px; margin: 0 auto;">
+      <div class="brand-logo" style="margin: 0 auto 12px;">EN</div>
+      <h2>Panel Docente</h2>
+      <p class="text-muted mt-1">Ingrese la clave docente configurada en el servidor.</p>
+      <form id="formLogin" class="mt-2">
+        <input type="password" id="inputClave" placeholder="Clave docente" required>
+        <button type="submit" class="btn btn-primary btn-lg mt-2" style="width: 100%; justify-content: center;">Entrar al Panel</button>
+      </form>
+      <p id="loginError" class="mt-1" style="color: #f87171; font-size: 0.88rem;"></p>
+    </div>
+  </div>
+
+  <!-- PANEL PRINCIPAL DOCENTE -->
+  <div id="vistaPanel" class="container hidden">
+    <!-- ENCABEZADO -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo" id="logoMarca">EN</div>
+        <div>
+          <h1 id="tituloSesionActual">Panel Docente de Encuestas</h1>
+          <small id="subtituloSesion">Seleccione o cree una sesión para comenzar</small>
+        </div>
+      </div>
+      <div class="flex-gap">
+        <span id="badgeEstado" class="badge badge-inactiva">INACTIVA</span>
+        <button id="btnProyector" class="btn btn-purple">Modo proyector</button>
+        <button id="btnSalir" class="btn btn-slate ocultar-proyector">Salir</button>
+      </div>
+    </div>
+
+    <!-- BARRA DE ACCIONES -->
+    <div class="card ocultar-proyector">
+      <div class="action-bar">
+        <div style="min-width: 220px; flex: 1;">
+          <label>Encuesta</label>
+          <select id="selEncuesta"></select>
+        </div>
+        <div style="min-width: 240px; flex: 1.2;">
+          <label>Sesión / Aula</label>
+          <select id="selSesion"></select>
+        </div>
+        <div style="min-width: 130px;">
+          <label>Duración (min)</label>
+          <div class="inline-group">
+            <select id="selDuracion">
+              <option value="5">5 min</option>
+              <option value="10">10 min</option>
+              <option value="15" selected>15 min</option>
+              <option value="20">20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+              <option value="custom">Otra...</option>
+            </select>
+            <input type="number" id="inputDuracionCustom" min="1" max="240" placeholder="Min" class="hidden" style="width: 72px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar mt-2">
+        <button id="btnActivar" class="btn btn-success">Activar Encuesta</button>
+        <button id="btnNuevaSesion" class="btn btn-primary">+ Nueva sesión</button>
+        <button id="btnEditarNombres" class="btn btn-outline">Editar nombre</button>
+        <button id="btnImportarJSON" class="btn btn-outline">Importar encuesta JSON</button>
+        <button id="btnRangos" class="btn btn-outline">Rangos Likert</button>
+        <button id="btnActualizar" class="btn btn-cyan">Actualizar ahora</button>
+        <button id="btnSheets" class="btn btn-slate">Sheets</button>
+        <button id="btnSyncSheets" class="btn btn-slate">Sincronizar Sheets</button>
+        <button id="btnExcel" class="btn btn-warning">Excel (.xlsx)</button>
+        <button id="btnCSV" class="btn btn-warning">CSV</button>
+        <button id="btnHistorial" class="btn btn-purple">Historial</button>
+      </div>
+    </div>
+
+    <!-- TARJETAS KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Ingresaron</div>
+        <div class="kpi-value kpi-blue" id="kpiIngresaron">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Respondiendo ahora</div>
+        <div class="kpi-value kpi-amber" id="kpiRespondiendo">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Finalizados</div>
+        <div class="kpi-value kpi-green" id="kpiFinalizados">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">% Finalización</div>
+        <div class="kpi-value kpi-purple" id="kpiPct">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tiempo restante</div>
+        <div class="kpi-value kpi-cyan" id="kpiTiempo">--:--</div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL: RESULTADOS EN VIVO + BLOQUE QR -->
+    <div class="dashboard-grid">
+      <!-- COLUMNA IZQUIERDA: RESULTADOS EN VIVO -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Resultados en vivo</h2>
+              <small class="text-muted" id="ultimaSync">Esperando datos...</small>
+            </div>
+            <div class="flex-gap">
+              <button id="btnVistaIndividual" class="btn btn-primary btn-sm">Una a la vez</button>
+              <button id="btnVistaTodas" class="btn btn-outline btn-sm">Todas en cuadrícula</button>
+              <button id="btnToggleAnonimo" class="btn btn-outline btn-sm">Ocultar nombres</button>
+            </div>
+          </div>
+
+          <!-- Navegación individual -->
+          <div id="navIndividual" class="flex-between mb-1">
+            <button id="btnPrevPreg" class="btn btn-slate btn-sm">← Anterior</button>
+            <strong id="lblIndicePreg">Pregunta 0 de 0</strong>
+            <button id="btnNextPreg" class="btn btn-slate btn-sm">Siguiente →</button>
+          </div>
+
+          <!-- Contenedor de gráficas -->
+          <div id="contenedorResultados" class="mt-1"></div>
+        </div>
+
+        <!-- RESUMEN ANALÍTICO: DIMENSIONES, RANGOS Y RANKING LIKERT -->
+        <div id="bloqueAnalitico" class="card hidden">
+          <div class="card-header">
+            <h3>Análisis Likert: Dimensiones, Puntaje Total y Ranking</h3>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-box">
+              <h4>Resultados por Dimensión</h4>
+              <div id="tablaDimensiones" class="mt-1"></div>
+            </div>
+            <div class="chart-box">
+              <h4>Interpretación por Rangos (Puntaje Total)</h4>
+              <div id="tablaRangos" class="mt-1"></div>
+            </div>
+          </div>
+          <div class="chart-box mt-2">
+            <h4>Top ítems Likert con mayor promedio</h4>
+            <div id="tablaRanking" class="table-wrap mt-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: ACCESO ESTUDIANTES (QR) -->
+      <div class="ocultar-proyector">
+        <div class="card qr-panel">
+          <h3>Acceso directo para estudiantes</h3>
+          <p class="text-muted" style="font-size: 0.85rem;">Escanea el QR o ingresa el código de sesión</p>
+          <div class="qr-box">
+            <div id="qrContainer"></div>
+          </div>
+          <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 3px; color: #38bdf8;" id="lblCodigoSesion">------</div>
+          <div class="session-link-box" id="lblEnlaceSesion">Seleccione una sesión</div>
+          <div class="flex-gap" style="justify-content: center; margin-top: 10px;">
+            <button id="btnAmpliarQR" class="btn btn-purple btn-sm">Ampliar QR (proyector)</button>
+            <button id="btnCopiarEnlace" class="btn btn-primary btn-sm">Copiar enlace</button>
+            <button id="btnDescargarQR" class="btn btn-success btn-sm">Descargar QR (PNG)</button>
+            <button id="btnAbrirAlumno" class="btn btn-cyan btn-sm">Abrir vista alumno</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVA SESIÓN -->
+  <div id="modalNuevaSesion" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Crear nueva sesión / aula</h3>
+        <button class="btn btn-slate btn-sm" onclick="cerrarModal('modalNuevaSesion')">✕</button>
+      </div>
+      <form id="formNuevaSesion">
+        <label>Nombre de la sesión</label>
+        <input type="text" id="nsNombre" placeholder="Ej. Liderazgo ético – Maestría Gestión Pública 2026-II" required>
+        <div class="flex-gap mt-1">
+          <div style="flex:1;"><label>Grupo / Aula</label><input type="text" id="nsGrupo" placeholder="Ej. Sección A" required></div>
+          <div style="flex:1;"><label>Curso</label><input type="text" id="nsCurso" placeholder="Ej. Ética y Liderazgo"></div>
+        </div>
+        <div class="flex-gap mt-1">
+          <div style="flex:1;"><label>Duración (min)</label><input type="number" id="nsDuracion" value="15" min="1" max="180"></div>
+          <div style="flex:1;"><label>¿Permitir reintento?</label><select id="nsReintento"><option value="NO">NO</option><option value="SI">SI</option></select></div>
+          <div style="flex:1;"><label>¿Sesión anónima?</label><select id="nsAnonima"><option value="NO">NO (DNI y nombre)</option><option value="SI">SI (Solo código)</option></select></div>
+        </div>
+        <div class="flex-gap mt-2" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-slate" onclick="cerrarModal('modalNuevaSesion')">Cancelar</button>
+          <button type="submit" class="btn btn-success">Crear sesión</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR NOMBRES -->
+  <div id="modalEditarNombres" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Editar nombre de encuesta y sesión</h3>
+        <button class="btn btn-slate btn-sm" onclick="cerrarModal('modalEditarNombres')">✕</button>
+      </div>
+      <form id="formEditarNombres">
+        <label>Nombre de la encuesta</label>
+        <input type="text" id="edNombreEncuesta" required>
+        <label class="mt-1">Nombre de la sesión actual</label>
+        <input type="text" id="edNombreSesion" required>
+        <div class="flex-gap mt-2" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-slate" onclick="cerrarModal('modalEditarNombres')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: QR AMPLIADO PARA PROYECTOR -->
+  <div id="modalQRGrande" class="modal-backdrop">
+    <div class="modal text-center" style="max-width: 520px;">
+      <h2 id="qrGrandeTitulo">Acceso a la Encuesta</h2>
+      <div class="qr-box" style="padding: 20px; margin: 16px auto;">
+        <div id="qrGrandeContainer"></div>
+      </div>
+      <div id="qrGrandeCodigo" style="font-size: 2.6rem; font-weight: 800; letter-spacing: 6px; color: #38bdf8;"></div>
+      <p id="qrGrandeUrl" class="text-muted mt-1" style="word-break: break-all;"></p>
+      <button class="btn btn-danger mt-2" onclick="cerrarModal('modalQRGrande')">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTORIAL -->
+  <div id="modalHistorial" class="modal-backdrop">
+    <div class="modal" style="max-width: 960px;">
+      <div class="card-header">
+        <h3>Historial de sesiones realizadas</h3>
+        <button class="btn btn-slate btn-sm" onclick="cerrarModal('modalHistorial')">✕</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th><th>Sesión / Encuesta</th><th>Grupo</th>
+              <th>Ingr.</th><th>Fin.</th><th>%</th><th>Duración</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHistorial"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORTAR ENCUESTA JSON -->
+  <div id="modalImportar" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Importar encuesta desde archivo JSON</h3>
+        <button class="btn btn-slate btn-sm" onclick="cerrarModal('modalImportar')">✕</button>
+      </div>
+      <p class="text-muted mb-1">Seleccione un archivo <code>.json</code> con el formato de <code>/encuestas/*.json</code>.</p>
+      <input type="file" id="fileImportJSON" accept=".json">
+      <div class="flex-gap mt-2" style="justify-content: flex-end;">
+        <button class="btn btn-slate" onclick="cerrarModal('modalImportar')">Cerrar</button>
+        <button id="btnProcesarImport" class="btn btn-success">Importar a Google Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR RANGOS LIKERT -->
+  <div id="modalRangos" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Editar rangos de interpretación (Puntaje Total)</h3>
+        <button class="btn btn-slate btn-sm" onclick="cerrarModal('modalRangos')">✕</button>
+      </div>
+      <p class="text-muted mb-1">Edite el arreglo JSON de rangos (<code>min</code>, <code>max</code>, <code>etiqueta</code>, <code>descripcion</code>):</p>
+      <textarea id="txtRangosJSON" rows="10" style="font-family: monospace;"></textarea>
+      <div class="flex-gap mt-2" style="justify-content: flex-end;">
+        <button class="btn btn-slate" onclick="cerrarModal('modalRangos')">Cancelar</button>
+        <button id="btnGuardarRangos" class="btn btn-primary">Guardar rangos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/docente.js"></script>
+</body>
+</html>
