@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Encuestas en Tiempo Real</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container-sm" style="padding-top: 60px;">
+    <div class="card text-center">
+      <div class="brand-logo" style="margin: 0 auto 14px; width: 64px; height: 64px; font-size: 1.6rem;">EN</div>
+      <h1 style="font-size: 1.8rem;">Sistema de Encuestas en Tiempo Real</h1>
+      <p class="text-muted mt-1">Plataforma docente para levantamiento y proyección de resultados en vivo.</p>
+
+      <div class="flex-gap mt-2" style="justify-content: center; margin-top: 28px;">
+        <a href="docente.html" class="btn btn-primary btn-lg">Panel Docente</a>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 28px 0;">
+
+      <h3 style="margin-bottom: 10px;">Acceso de Estudiantes</h3>
+      <p class="text-muted mb-1">Ingresa el código de 6 caracteres proporcionado por tu docente:</p>
+      <form id="formCodigo" class="flex-gap" style="justify-content: center; max-width: 420px; margin: 12px auto 0;">
+        <input type="text" id="codigoInput" maxlength="10" placeholder="Ej. A7K9P2" style="text-transform: uppercase; text-align: center; font-weight: 700; letter-spacing: 2px; max-width: 220px;" required>
+        <button type="submit" class="btn btn-success btn-lg">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('formCodigo').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const cod = document.getElementById('codigoInput').value.trim().toUpperCase();
+      if (cod) window.location.href = 'estudiante.html?s=' + encodeURIComponent(cod);
+    });
+  </script>
+</body>
+</html>
