@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulso Rápido de Sesión Académica",
+  "descripcion": "Encuesta genérica de prueba con preguntas dicotómicas, Likert de 5 niveles y abierta.",
+  "instruccion": "Responda con sinceridad según su experiencia en la sesión de hoy.",
+  "estado": "activa",
+  "rangos": [],
+  "preguntas": [
+    { "nro": 1, "texto": "¿Leyó el material previo antes de iniciar la clase?", "tipo": "dicotomica", "opciones": "SI|NO", "obligatoria": "SI", "dimension": "PREPARACIÓN" },
+    { "nro": 2, "texto": "¿Considera claros los objetivos planteados para esta unidad?", "tipo": "dicotomica", "opciones": "SI|NO", "obligatoria": "SI", "dimension": "CONTENIDO" },
+    { "nro": 3, "texto": "¿Tuvo problemas técnicos o de conectividad durante la sesión?", "tipo": "dicotomica", "opciones": "SI|NO", "obligatoria": "SI", "dimension": "LOGÍSTICA" },
+    { "nro": 4, "texto": "¿Recomendaría mantener esta metodología participativa?", "tipo": "dicotomica", "opciones": "SI|NO", "obligatoria": "SI", "dimension": "METODOLOGÍA" },
+    { "nro": 5, "texto": "¿Necesita una asesoría adicional antes de la próxima evaluación?", "tipo": "dicotomica", "opciones": "SI|NO", "obligatoria": "SI", "dimension": "SEGUIMIENTO" },
+    { "nro": 6, "texto": "Los ejemplos prácticos facilitaron la comprensión del tema.", "tipo": "likert5", "opciones": "1 Totalmente en desacuerdo|2 En desacuerdo|3 Neutral|4 De acuerdo|5 Totalmente de acuerdo", "obligatoria": "SI", "dimension": "SATISFACCIÓN" },
+    { "nro": 7, "texto": "El ritmo de la exposición permitió participar y resolver dudas.", "tipo": "likert5", "opciones": "1 Totalmente en desacuerdo|2 En desacuerdo|3 Neutral|4 De acuerdo|5 Totalmente de acuerdo", "obligatoria": "SI", "dimension": "SATISFACCIÓN" },
+    { "nro": 8, "texto": "¿Qué tema o caso práctico le gustaría profundizar en la siguiente sesión?", "tipo": "abierta", "opciones": "", "obligatoria": "NO", "dimension": "SUGERENCIAS" }
+  ]
+}
