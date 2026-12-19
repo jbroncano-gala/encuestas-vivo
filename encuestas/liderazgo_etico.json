@@ -1,0 +1,40 @@
+{
+  "nombre": "Liderazgo Ético (Autoevaluación)",
+  "descripcion": "Instrumento de autoevaluación de conductas éticas en el postgrado y el lugar de trabajo.",
+  "instruccion": "Enfóquese en su comportamiento y en la frecuencia con que lo presenta. Marque de 1 a 4 con cuánta frecuencia lo mostró en el pasado, lo manifiesta ahora o lo tendría si tuviera la oportunidad.",
+  "estado": "activa",
+  "rangos": [
+    { "min": 25, "max": 35, "etiqueta": "Muy alta integridad ética", "descripcion": "Conducta consistentemente ética." },
+    { "min": 36, "max": 50, "etiqueta": "Integridad ética moderada-alta", "descripcion": "Ocasionalmente enfrenta dilemas menores." },
+    { "min": 51, "max": 70, "etiqueta": "Riesgo ético moderado", "descripcion": "Presencia recurrente de conductas cuestionables." },
+    { "min": 71, "max": 100, "etiqueta": "Alto riesgo ético", "descripcion": "Alta frecuencia de conductas poco éticas." }
+  ],
+  "preguntas": [
+    { "nro": 1, "texto": "Hacer trampa", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "POSTGRADO" },
+    { "nro": 2, "texto": "Copiar a alguien o hacer trampa en los exámenes", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "POSTGRADO" },
+    { "nro": 3, "texto": "Entregar ensayos preparados por la IA u otra persona como si fuera su trabajo", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "POSTGRADO" },
+    { "nro": 4, "texto": "Mentir a los demás para obtener lo que desea o salir de problemas", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 5, "texto": "Llegar tarde, salir antes o tomar largos descansos y recibir pago como empleado modelo", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 6, "texto": "Socializar o realizar tareas personales en vez del trabajo", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 7, "texto": "Reportarse enfermo sin estarlo", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 8, "texto": "Usar internet/computadora/correo de la organización para uso personal", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 9, "texto": "Llevarse a casa sin permiso equipo o herramientas y devolverlos", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 10, "texto": "Regalar suministros o mercancía a amigos", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 11, "texto": "Llevarse suministros o mercancía y quedárselos", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 12, "texto": "Presentar gastos de alimentos y viáticos no realizados", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 13, "texto": "Invitar al cónyuge o amigos y cargarlo a la organización", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 14, "texto": "Aceptar regalos de clientes/proveedores a cambio de favorecerles", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 15, "texto": "Declarar fraudulentamente sus impuestos", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 16, "texto": "Engañar a competidores para obtener información", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 17, "texto": "Engañar a clientes para cerrar una venta", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 18, "texto": "Manipular información para verse bien y hacer ver mal a otros", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 19, "texto": "Vender más productos de los requeridos para ganar mayor comisión", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 20, "texto": "Difundir falsos rumores para obtener un ascenso", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 21, "texto": "Mentir por su jefe cuando lo pide", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 22, "texto": "Suprimir o falsear información desfavorable", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 23, "texto": "Ser forzado a presionar a otros para firmar documentos con información falsa", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 24, "texto": "Ser presionado u obligar a firmar documentos no leídos", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 25, "texto": "Si diera esta evaluación a un compañero con quien no se lleva bien, ¿estaría de acuerdo con sus respuestas?", "tipo": "likert4", "opciones": "1 Nunca|2 Rara vez / Casi nunca|3 A veces / Ocasionalmente|4 Con frecuencia", "obligatoria": "SI", "dimension": "LUGAR DE TRABAJO" },
+    { "nro": 26, "texto": "Agregue otras conductas poco éticas que usted haya realizado u observado en otras personas.", "tipo": "abierta", "opciones": "", "obligatoria": "SI", "dimension": "REFLEXIÓN" }
+  ]
+}
