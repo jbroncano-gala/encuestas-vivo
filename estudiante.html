@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta - Vista Estudiante</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container-sm">
+    <!-- ESTADO DE CARGA O ERROR (SESIÓN INACTIVA/CERRADA) -->
+    <div id="vistaEstado" class="card text-center" style="margin-top: 40px;">
+      <div class="brand-logo" style="margin: 0 auto 12px;">EN</div>
+      <h2 id="estadoTitulo">Cargando encuesta...</h2>
+      <p id="estadoMensaje" class="text-muted mt-1">Verificando disponibilidad de la sesión.</p>
+      <button id="btnReintentar" class="btn btn-primary mt-2 hidden" onclick="location.reload()">Verificar nuevamente</button>
+    </div>
+
+    <!-- PANTALLA DE INGRESO -->
+    <div id="vistaIngreso" class="card hidden" style="margin-top: 24px;">
+      <div class="q-dim" id="ingGrupo"></div>
+      <h1 id="ingTitulo" style="font-size: 1.5rem; margin-top: 4px;"></h1>
+      <p id="ingInstruccion" class="text-muted mt-1"></p>
+
+      <form id="formIngreso" class="mt-2">
+        <label for="estCodigo">Código universitario o DNI *</label>
+        <input type="text" id="estCodigo" placeholder="Ej. 20261045 o 45678912" required>
+
+        <div id="campoNombreWrap" class="mt-1">
+          <label for="estNombre">Apellidos y Nombres *</label>
+          <input type="text" id="estNombre" placeholder="Ej. Pérez Gómez, Ana María" required>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg mt-2" style="width: 100%; justify-content: center;">
+          Comenzar Encuesta
+        </button>
+      </form>
+      <p id="ingError" class="mt-1" style="color: #f87171; font-size: 0.9rem;"></p>
+    </div>
+
+    <!-- PANTALLA DE PREGUNTAS -->
+    <div id="vistaEncuesta" class="hidden">
+      <div class="card" style="position: sticky; top: 8px; z-index: 20;">
+        <div class="flex-between">
+          <div>
+            <strong id="encNombreTop"></strong>
+            <div class="text-muted" style="font-size: 0.8rem;" id="encProgresoTexto">0 de 0 respondidas</div>
+          </div>
+          <div class="flex-gap">
+            <button id="btnCambiarModoEst" class="btn btn-outline btn-sm">Ver todas</button>
+            <span class="badge badge-activa" id="estReloj">--:--</span>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="barraProgreso"></div></div>
+      </div>
+
+      <div id="contenedorPreguntas"></div>
+
+      <!-- Controles de navegación (modo 1 por pantalla) -->
+      <div id="controlesPaso" class="flex-between mt-2">
+        <button id="btnEstPrev" class="btn btn-slate">← Anterior</button>
+        <button id="btnEstNext" class="btn btn-primary">Siguiente →</button>
+      </div>
+
+      <button id="btnFinalizar" class="btn btn-success btn-lg mt-2" style="width: 100%; justify-content: center;">
+        Enviar y Finalizar Encuesta
+      </button>
+    </div>
+
+    <!-- PANTALLA FINAL DE AGRADECIMIENTO -->
+    <div id="vistaGracias" class="card text-center hidden" style="margin-top: 40px;">
+      <div class="brand-logo" style="margin: 0 auto 14px; background: var(--c-success);">✓</div>
+      <h2>¡Encuesta enviada con éxito!</h2>
+      <p id="graciasMensaje" class="text-muted mt-1">Muchas gracias por tu participación. Puedes cerrar esta pestaña.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/estudiante.js"></script>
+</body>
+</html>
