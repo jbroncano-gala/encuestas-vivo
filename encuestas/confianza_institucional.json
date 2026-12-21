@@ -1,0 +1,49 @@
+{
+  "nombre": "Encuesta de Confianza Interpersonal e Institucional",
+  "descripcion": "Evaluación rápida sobre el nivel de confianza en el entorno cercano, sector empresarial e instituciones del Estado.",
+  "instruccion": "Responda SI o NO con total sinceridad a cada una de las siguientes preguntas.",
+  "estado": "activa",
+  "rangos": [],
+  "preguntas": [
+    {
+      "nro": 1,
+      "texto": "¿Usted confía en sus familiares?",
+      "tipo": "dicotomica",
+      "opciones": "SI|NO",
+      "obligatoria": "SI",
+      "dimension": "CONFIANZA INTERPERSONAL"
+    },
+    {
+      "nro": 2,
+      "texto": "¿Usted confía en sus vecinos, es decir, en la familia que vive al lado de su casa?",
+      "tipo": "dicotomica",
+      "opciones": "SI|NO",
+      "obligatoria": "SI",
+      "dimension": "CONFIANZA INTERPERSONAL"
+    },
+    {
+      "nro": 3,
+      "texto": "¿Usted confía en los demás empresarios peruanos con quienes hace negocios?",
+      "tipo": "dicotomica",
+      "opciones": "SI|NO",
+      "obligatoria": "SI",
+      "dimension": "CONFIANZA EMPRESARIAL"
+    },
+    {
+      "nro": 4,
+      "texto": "¿Usted confía en la Policía Nacional que le brinda seguridad?",
+      "tipo": "dicotomica",
+      "opciones": "SI|NO",
+      "obligatoria": "SI",
+      "dimension": "CONFIANZA INSTITUCIONAL"
+    },
+    {
+      "nro": 5,
+      "texto": "¿Usted confía en los jueces que administran justicia en el Perú?",
+      "tipo": "dicotomica",
+      "opciones": "SI|NO",
+      "obligatoria": "SI",
+      "dimension": "CONFIANZA INSTITUCIONAL"
+    }
+  ]
+}
